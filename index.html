@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards UNOESTE</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+header {
+    width: 100%;
+    background: #006b36;
+    padding: 15px 0;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+header h1 {
+    color: white;
+    font-size: 24px;
+    margin: 0;
+    font-weight: bold;
+}
+.card {
+    background: #fff;
+    width: 90%;
+    max-width: 600px;
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-left: 8px solid #006b36;
+    text-align: center;
+}
+.pergunta {
+    font-size: 20px;
+    font-weight: bold;
+    color: #006b36;
+}
+.resposta {
+    margin-top: 15px;
+    display: none;
+    font-size: 18px;
+}
+button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    color: #fff;
+}
+#mostrar { background: #006b36; }
+#proximo { background: #004d26; }
+</style>
+</head>
+<body>
+<header>
+   <h1>JOGO DE RESPOSTAS – PSICOPATOLOGIA</h1>
+</header>
+<div class="card">
+    <div class="pergunta" id="pergunta"></div>
+    <div class="resposta" id="resposta"></div>
+    <button id="mostrar">Mostrar Resposta</button>
+    <button id="explicar" style="background:#008f47;">Explicação</button>
+    <button id="proximo">Próximo</button>
+    <div id="boxExplicacao" style="display:none; margin-top:20px; background:#e8f5ee; padding:15px; border-left:5px solid #006b36; border-radius:10px; text-align:left; font-size:16px; color:#003d21;"></div>
+</div>
+<script>
+const flashcards = [
+    { pergunta: "Quais são os quatro elementos dos quais a memória depende, segundo a definição básica?", resposta: "Nível de consciência, atenção, experiência prévia e interesse ativo/afetividade.", explicacao: "A memória depende do estado mental do indivíduo: quanto mais consciente, atento, experiente e emocionalmente envolvido ele estiver, maior a capacidade de registrar informações." },
+    { pergunta: "Quais são os quatro tipos de elementos envolvidos no processo ativo da memória?", resposta: "Sensoriais, Imaginativos, Semânticos e Afetivos.", explicacao: "Esses elementos mostram que lembrar vai além de ver e ouvir: envolve imagens mentais, significados e emoções que fortalecem o registro." },
+    { pergunta: "Quais são os três elementos básicos do processo da memória?", resposta: "Codificação, Armazenamento e Recuperação.", explicacao: "A codificação recebe a informação, o armazenamento guarda e a recuperação permite acessar quando necessário." },
+    { pergunta: "O que é a codificação no processo de memória?", resposta: "Etapa de captar e adquirir informações.", explicacao: "É o momento em que o cérebro interpreta e organiza o que chega, preparando para armazenar." },
+    { pergunta: "O que é o armazenamento no processo de memória?", resposta: "Reter informações de forma fidedigna.", explicacao: "Essa etapa garante que as informações permaneçam disponíveis por curto ou longo prazo." },
+    { pergunta: "O que é a recuperação ou evocação no processo de memória?", resposta: "Trazer informações de volta para uso.", explicacao: "É o processo de acessar uma lembrança quando ela é necessária para uma ação ou pensamento." }
+];
+let index = 0;
+function mostrarFlashcard(){
+    document.getElementById("resposta").style.display = "none";
+    document.getElementById("pergunta").textContent = flashcards[index].pergunta;
+    document.getElementById("resposta").textContent = flashcards[index].resposta;
+}
+mostrarFlashcard();
+
+document.getElementById("explicar").onclick = () => {
+    const box = document.getElementById("boxExplicacao");
+    box.style.display = box.style.display === "none" ? "block" : "none";
+    box.textContent = flashcards[index].explicacao;
+};
+document.getElementById("mostrar").onclick = () => {
+    document.getElementById("resposta").style.display = "block";
+};
+document.getElementById("proximo").onclick = () => {
+    index = (index + 1) % flashcards.length;
+    mostrarFlashcard();
+};
+</script>
+</body>
+</html>
